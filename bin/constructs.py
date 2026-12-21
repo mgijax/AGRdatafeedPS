@@ -192,19 +192,18 @@ def writeConstructsIngestSet (aid2rels, aid2dates, objType, idSuffix) :
            else:
                raise RuntimeError("Unknown type: " + str(tp))
 
-        # else opts.type == "constructs"...
-        symbol = symbolToHtml(arels[0]["allelesymbol"]) + ' ' + objType
         obj = {
           "internal" : False,
           "obsolete" : False,
           "mod_internal_id" : construct_id,
           "data_provider_dto": getDataProviderDto(aid, "allele"),
         }
+        symbol = arels[0]["allelesymbol"] + ' ' + objType
         obj.update(aid2dates[aid])
         obj[objType+'_symbol_dto'] = {
               "name_type_name": "nomenclature_symbol",
               "format_text": symbol,
-              "display_text": symbol,
+              "display_text": symbolToHtml(symbol),
               "internal": False,
         }
         if objType == 'cassette' and len(ccomps):

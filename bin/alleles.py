@@ -187,12 +187,11 @@ def getAlleleJsonObject (r, ak2refs, ak2trans, ak2syns, ak2attrs, ak2muts, ak2se
     if syns:
         obj["allele_synonym_dtos"] = []
         for s in syns:
-            stext = symbolToHtml(s[0])
             pubid = s[1]
             dto = {
                 "name_type_name" : "unspecified",
-                "format_text" : stext,
-                "display_text" : stext,
+                "format_text" : s[0],
+                "display_text" : symbolToHtml(s[0]),
                 "internal" : False,
             }
             if pubid:
@@ -259,7 +258,7 @@ def outputAlleles () :
     for j,r in mainQuery(getAlleles()):
         if j: print(',', end='')
         o = getAlleleJsonObject(r, ak2refs, ak2trans, ak2syns, ak2attrs, ak2muts, ak2secids, ak2mnotes)
-        print(json.dumps(o))
+        print(json.dumps(o, indent=2))
     print(']')
     print('}')
 
@@ -375,7 +374,7 @@ def outputAssociations () :
         o = getGeneAssociationJsonObject(r, geneIds)
         if o:
             print(sep, end='')
-            print(json.dumps(o))
+            print(json.dumps(o, indent=2))
             sep = ','
     print(']')
 
@@ -385,7 +384,7 @@ def outputAssociations () :
     print('"allele_construct_association_ingest_set": [')
     for jobj in getAlleleConstructAssociations():
         print(sep, end='')
-        print(json.dumps(jobj))
+        print(json.dumps(jobj, indent=2))
         sep = ','
     print(']')
 

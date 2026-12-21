@@ -16,7 +16,7 @@ def getAGMnames () :
         '''
     d = {}
     for r in db.sql(q, 'auto'):
-        d[r['_genotype_key']] = symbolToHtml(r['alleles']).replace('\n', ' ')
+        d[r['_genotype_key']] = r['alleles'].replace('\n', ' ')
     return d
 
 def getAGMs () :
@@ -95,12 +95,12 @@ def getAGMComponents () :
 
 def getJsonObject (r, agmKey2name) :
     
-    name = (agmKey2name.get(r["_genotype_key"], "") + " [background:] " + symbolToHtml(r["strain"])).strip()
+    name = agmKey2name.get(r["_genotype_key"], "") + " [background:] " + r["strain"].strip()
     obj = {
         "primary_external_id" : r["accid"],
         "agm_full_name_dto" : {
             "name_type_name": "full_name",
-            "display_text": name,
+            "display_text": symbolToHtml(name),
             "format_text": name,
             "internal": False,
             },
@@ -137,13 +137,13 @@ def main () :
                     obj["relation_name"] = "contains"
                     if not first: print(",", end=' ')
                     first = False
-                    print(json.dumps(obj))                                        
+                    print(json.dumps(obj, indent=2))
             continue
 
         # else opts.type == "genotypes"...
         if j: print(',', end='')
         o = getJsonObject(r, agmKey2name)
-        print(json.dumps(o))
+        print(json.dumps(o, indent=2))
     print(']')
     print('}')
 
