@@ -45,8 +45,9 @@ Options:
         aa      Allele associations
 	b	Antibodies
         c       Constructs
+	hd	HT Datasets
+	hs	HT Samples
         ca      Construct associations
-        v       Variants
         y       Genotypes (AGMs)
         ya      Genotypes associations
         d       Disease annotations
@@ -267,14 +268,16 @@ function parseCommandLine {
 
 
 function doParts {
-    # args: cmdAbbrev; fileType; filetype, Alliance file type
+    # args: cmdAbbrev; command; filetype, Alliance file type
     doPart "g" "genes.py"   "gene"   "GENE"
     doPart "a" "alleles.py -t alleles" "allele" "ALLELE"
     doPart "aa" "alleles.py -t associations" "allele_association" "ALLELE_ASSOCIATION"
     doPart "b" "antibodies.py" "antibody" "ANTIBODY"
     doPart "c" "constructs.py -t constructs" "construct" "CONSTRUCT"
     doPart "ca" "constructs.py -t associations" "construct_association" "CONSTRUCT_ASSOCIATION"
-    doPart "v" "variants.py" "variant" "VARIANT"
+    #doPart "v" "variants.py" "variant" "VARIANT"
+    doPart "hd" "htpDataset.py -d experiments" "htp_dataset" "HTP_EXPRESSION_DATASET_ANNOTATION"
+    doPart "hs" "htpDataset.py -d samples" "htp_sample" "HTP_EXPRESSION_DATASET_SAMPLE_ANNOTATION"
     doPart "y" "agms.py -t genotypes"    "agm"    "AGM"
     doPart "ya" "agms.py -t associations"    "agm_association"    "AGM_ASSOCIATION" 
     doPart "d" "diseaseAnnotations.py" "disease_annotation" "DISEASE_ANNOTATION"
